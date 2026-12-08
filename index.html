@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decadencia Studio — Mapas, sistemas y desarrollo para Roblox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+  <div class="code-grid" aria-hidden="true"></div>
+  <!-- Navegación -->
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="#" class="logo">
+        <span class="logo-bracket">&lt;/&gt;</span>
+        <span class="logo-text-full">Decadencia Studio</span>
+        <span class="logo-text-short">Decadencia</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" data-i18n="nav_home">Inicio</a></li>
+        <li><a href="#sistemas" data-i18n="nav_systems">Sistemas</a></li>
+        <li><a href="#fullkit" data-i18n="nav_fullkit">Full Kit</a></li>
+        <li><a href="#modelos" data-i18n="nav_models">Modelos</a></li>
+        <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+        <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="nav-social">
+          <a href="https://discord.gg/BsbK8gCrT9" class="social-link discord" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.3 12.3 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/jhonadrian39/" class="social-link instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@adrian_jp5" class="social-link tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+        </div>
+        <div class="lang-selector">
+          <button class="lang-btn" id="langBtn" type="button" data-i18n-aria="lang_label" aria-label="Idioma">
+            <span class="material-symbols-rounded">language</span>
+            <span id="langCurrent">ES</span>
+            <span class="material-symbols-rounded lang-arrow">expand_more</span>
+          </button>
+          <div class="lang-dropdown hidden" id="langDropdown">
+            <button type="button" class="lang-option active" data-lang="es">🇪🇸 Español</button>
+            <button type="button" class="lang-option" data-lang="en">🇺🇸 English</button>
+            <button type="button" class="lang-option" data-lang="pt">🇧🇷 Português</button>
+            <button type="button" class="lang-option" data-lang="id">🇮🇩 Bahasa Indonesia</button>
+          </div>
+        </div>
+        <a href="#servicios" class="btn btn-primary nav-cta" data-i18n="nav_cta">Contratar servicios</a>
+        <a href="https://www.roblox.com/es/games/107288715731984/DECADENCIA-STUDIO" class="roblox-link nav-roblox-link" id="navRobloxLink" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="nav_roblox">Ver servidor</span>
+          <img src="FOTOS/roblox-icon.png" alt="" class="roblox-icon" width="18" height="18">
+        </a>
+        <button type="button" class="nav-download-link" id="navDownloadLink">
+          <span class="material-symbols-rounded">download</span>
+          <span data-i18n="nav_downloads">Descargas</span>
+        </button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" type="button" data-i18n-aria="menu_open" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg">
+      <img src="FOTOS/decadencia.png" alt="" class="hero-bg-image" aria-hidden="true">
+      <div class="hero-overlay"></div>
+      <div class="hero-code" aria-hidden="true">
+        <pre class="hero-code-snippet hero-code-a"><code><span class="code-kw">local</span> Studio = <span class="code-fn">require</span>(<span class="code-str">"Decadencia"</span>)
+<span class="code-kw">local</span> map = Studio.<span class="code-fn">build</span>({ theme = <span class="code-str">"gold"</span> })
+<span class="code-cm">-- systems ready</span></code></pre>
+        <pre class="hero-code-snippet hero-code-b"><code><span class="code-kw">function</span> <span class="code-fn">deploy</span>(server)
+  server:<span class="code-fn">sync</span>()
+  <span class="code-kw">return</span> <span class="code-str">"online"</span>
+<span class="code-kw">end</span></code></pre>
+        <pre class="hero-code-snippet hero-code-c"><code>Studio.<span class="code-prop">status</span> = <span class="code-str">"ready"</span><span class="code-cursor">|</span></code></pre>
+      </div>
+    </div>
+    <div class="container hero-content">
+      <p class="hero-brand">Decadencia Studio</p>
+      <div class="hero-badge"><span class="hero-badge-code">dev</span> <span data-i18n="hero_badge">Especialistas en servidores de discoteca en Roblox</span></div>
+      <h1 class="hero-title">
+        <span data-i18n="hero_title_1">Mapas, sistemas y</span>
+        <span class="gradient-text" data-i18n="hero_title_2">desarrollo a medida</span>
+      </h1>
+      <p class="hero-desc" data-i18n="hero_desc">
+        Vende modelos de mapas para discotecas y más, compra sistemas por separado
+        o contrátame como programador para crear tu servidor completo.
+      </p>
+      <div class="hero-actions">
+        <a href="#sistemas" class="btn btn-primary btn-lg" data-i18n="hero_btn_systems">Ver sistemas</a>
+        <a href="#modelos" class="btn btn-outline btn-lg" data-i18n="hero_btn_models">Ver modelos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorías de sistemas -->
+  <section class="section categories" id="categorias">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="cat_tag">Categorías</span>
+        <h2 data-i18n="cat_h2">Encuentra lo que necesitas</h2>
+        <p data-i18n="cat_p">Organizamos nuestros sistemas por tipo para que encuentres rápido la solución ideal.</p>
+      </div>
+      <div class="categories-grid">
+        <button class="category-card active" data-category="todos">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap">
+            <span class="material-symbols-rounded">grid_view</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_all">Todos</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="dj">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap dj">
+            <span class="material-symbols-rounded">headphones</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_dj">DJ / Música</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="baile">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap baile">
+            <span class="material-symbols-rounded">directions_run</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_dance">Baile</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="economia">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap economy">
+            <span class="material-symbols-rounded">payments</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_economy">Economía</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="efectos">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap efectos">
+            <span class="material-symbols-rounded">auto_awesome</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_effects">Efectos</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="admin">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap admin">
+            <span class="material-symbols-rounded">admin_panel_settings</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_admin">Admin</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+        <button class="category-card" data-category="ui">
+          <div class="category-shine"></div>
+          <div class="category-icon-wrap ui">
+            <span class="material-symbols-rounded">tv</span>
+          </div>
+          <div class="category-info">
+            <h3 data-i18n="cat_screens">Pantallas</h3>
+            <span class="category-count"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo de sistemas -->
+  <section class="section systems" id="sistemas">
+    <div class="systems-ambient" aria-hidden="true"></div>
+    <div class="container">
+      <article class="map-promo">
+        <div class="map-promo-media">
+          <img src="FOTOS/discoteca.png" alt="Discotecas Roblox">
+        </div>
+        <div class="map-promo-content">
+          <span class="map-promo-tag" data-i18n="map_promo_tag">Noviembre</span>
+          <h3 data-i18n="map_promo_title">Se hacen mapas</h3>
+          <p class="map-promo-range">
+            <span class="map-promo-amount">$50</span>
+            <span data-i18n="map_promo_until">hasta</span>
+            <span class="map-promo-amount">$180</span>
+          </p>
+          <p class="map-promo-note" data-i18n="map_promo_note">Dólares · mes de noviembre</p>
+        </div>
+      </article>
+      <div class="section-header systems-header">
+        <span class="section-tag" data-i18n="sys_tag">Catálogo</span>
+        <h2 data-i18n="sys_h2">Sistemas por separado</h2>
+        <p data-i18n="sys_p">Scripts y sistemas independientes del mapa. Compra solo lo que necesites e intégralo en tu modelo.</p>
+        <div class="systems-header-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="search-bar">
+        <span class="material-symbols-rounded search-icon">search</span>
+        <input type="text" id="searchInput" data-i18n-placeholder="sys_search" placeholder="Buscar sistemas..." autocomplete="off">
+      </div>
+
+      <div class="systems-grid" id="systemsGrid"></div>
+
+      <p class="no-results hidden" id="noResults" data-i18n="sys_no_results">No se encontraron sistemas. Prueba otra búsqueda o categoría.</p>
+    </div>
+  </section>
+
+  <!-- Full Kit -->
+  <section class="section fullkit" id="fullkit">
+    <div class="fullkit-ambient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header fullkit-header">
+        <span class="section-tag" data-i18n="fullkit_tag">Kit completo</span>
+        <h2 data-i18n="fullkit_h2">Full Kit — Sistema completo</h2>
+        <p data-i18n="fullkit_p">Todo lo que necesita un servidor profesional en un solo paquete: interfaz moderna, paneles y sistemas integrados.</p>
+        <div class="systems-header-line" aria-hidden="true"></div>
+      </div>
+      <div id="fullkitContent"></div>
+    </div>
+  </section>
+
+  <!-- Modelos de mapas -->
+  <section class="section models" id="modelos">
+    <div class="models-ambient" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header models-header">
+        <span class="section-tag" data-i18n="mod_tag">Modelos de mapas</span>
+        <h2 data-i18n="mod_h2">Mapas listos para tu servidor</h2>
+        <p data-i18n="mod_p">Compra el modelo del mapa (discoteca, estudio, eventos y más). Los sistemas y scripts se venden por aparte — tú eliges qué integrar.</p>
+        <div class="systems-header-line" aria-hidden="true"></div>
+      </div>
+
+      <div class="model-categories">
+        <button class="model-category active" data-model-category="todos">
+          <span class="material-symbols-rounded">apps</span> <span data-i18n="mod_all">Todos</span>
+        </button>
+        <button class="model-category" data-model-category="discoteca">
+          <span class="material-symbols-rounded">nightlife</span> <span data-i18n="mod_clubs">Discotecas</span>
+        </button>
+        <button class="model-category" data-model-category="evento">
+          <span class="material-symbols-rounded">celebration</span> <span data-i18n="mod_events">Eventos</span>
+        </button>
+        <button class="model-category" data-model-category="estudio">
+          <span class="material-symbols-rounded">music_note</span> <span data-i18n="mod_studios">Estudios</span>
+        </button>
+      </div>
+
+      <div class="models-grid" id="modelsGrid"></div>
+
+      <p class="models-note" data-i18n-html="mod_note">
+        <strong>Nota:</strong> Los modelos incluyen solo el mapa/construcción. Los sistemas (economía, DJ, luces, etc.) se compran por separado en la sección de sistemas o mediante mis servicios de desarrollo.
+      </p>
+      <p class="no-results hidden" id="noModelResults" data-i18n="mod_no_results">No se encontraron modelos en esta categoría.</p>
+    </div>
+  </section>
+
+  <!-- Mis servicios -->
+  <section class="section services" id="servicios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="srv_tag">Servicios profesionales</span>
+        <h2 data-i18n="srv_h2">Contrátame como desarrollador</h2>
+        <p data-i18n="srv_p">Soy programador y desarrollador especializado en servidores de discoteca en Roblox. Te ayudo a crear, mejorar o completar tu proyecto.</p>
+      </div>
+
+      <div class="services-intro">
+        <div class="services-intro-text">
+          <h3 data-i18n="srv_intro_h">Tu servidor de discoteca, hecho por un especialista</h3>
+          <p data-i18n="srv_intro_p">Más allá de vender mapas y sistemas, ofrezco desarrollo completo: desde la idea inicial hasta un servidor funcional con scripts, UI, economía y todo lo que necesites para que tu discoteca destaque.</p>
+        </div>
+        <div class="services-intro-tags">
+          <span><span class="material-symbols-rounded">nightlife</span> <span data-i18n="srv_tag_clubs">Discotecas</span></span>
+          <span><span class="material-symbols-rounded">code</span> <span data-i18n="srv_tag_code">Programación</span></span>
+          <span><span class="material-symbols-rounded">palette</span> <span data-i18n="srv_tag_ui">UI / UX</span></span>
+          <span><span class="material-symbols-rounded">settings</span> <span data-i18n="srv_tag_integration">Integración</span></span>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card featured">
+          <div class="service-badge" data-i18n="badge_top">Más solicitado</div>
+          <div class="service-icon"><span class="material-symbols-rounded">nightlife</span></div>
+          <h3 data-i18n="srv1_title">Desarrollo de servidor de discoteca</h3>
+          <p data-i18n="srv1_desc">Creo tu servidor completo: mapa + sistemas + scripts + UI. Ideal si quieres un producto listo para publicar.</p>
+          <ul class="service-features">
+            <li data-i18n="srv1_f1">Mapa personalizado o de catálogo</li>
+            <li data-i18n="srv1_f2">Sistemas de DJ, luces y economía</li>
+            <li data-i18n="srv1_f3">UI moderna para tu marca</li>
+            <li data-i18n="srv1_f4">Optimización y anti-exploit</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-primary btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon"><span class="material-symbols-rounded">code</span></div>
+          <h3 data-i18n="srv2_title">Programación de scripts</h3>
+          <p data-i18n="srv2_desc">Scripts a medida en Luau: mecánicas de baile, efectos de luces, economía, Game Passes y más.</p>
+          <ul class="service-features">
+            <li data-i18n="srv2_f1">Código limpio y documentado</li>
+            <li data-i18n="srv2_f2">Anti-exploit incluido</li>
+            <li data-i18n="srv2_f3">Integración con tu mapa</li>
+            <li data-i18n="srv2_f4">Soporte post-entrega</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-outline btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon"><span class="material-symbols-rounded">hub</span></div>
+          <h3 data-i18n="srv3_title">Integración de sistemas</h3>
+          <p data-i18n="srv3_desc">Ya tienes el mapa y los sistemas por separado. Los integro y configuro para que funcionen juntos sin problemas.</p>
+          <ul class="service-features">
+            <li data-i18n="srv3_f1">Conexión mapa + scripts</li>
+            <li data-i18n="srv3_f2">Configuración de DataStore</li>
+            <li data-i18n="srv3_f3">Pruebas y corrección de bugs</li>
+            <li data-i18n="srv3_f4">Entrega funcional</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-outline btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon"><span class="material-symbols-rounded">palette</span></div>
+          <h3 data-i18n="srv4_title">Diseño de interfaz (UI)</h3>
+          <p data-i18n="srv4_desc">Interfaces para menús, tienda, DJ panel, HUD y pantallas de carga con estilo nocturno y profesional.</p>
+          <ul class="service-features">
+            <li data-i18n="srv4_f1">Diseño moderno</li>
+            <li data-i18n="srv4_f2">Animaciones fluidas</li>
+            <li data-i18n="srv4_f3">Adaptado a tu marca</li>
+            <li data-i18n="srv4_f4">Responsive en Roblox</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-outline btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon"><span class="material-symbols-rounded">speed</span></div>
+          <h3 data-i18n="srv5_title">Optimización de servidor</h3>
+          <p data-i18n="srv5_desc">Mejoro el rendimiento de tu mapa y scripts: menos lag, mejor FPS y experiencia más fluida para jugadores.</p>
+          <ul class="service-features">
+            <li data-i18n="srv5_f1">Análisis de rendimiento</li>
+            <li data-i18n="srv5_f2">Reducción de lag</li>
+            <li data-i18n="srv5_f3">Optimización de partes</li>
+            <li data-i18n="srv5_f4">Informe detallado</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-outline btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon"><span class="material-symbols-rounded">lightbulb</span></div>
+          <h3 data-i18n="srv6_title">Consultoría de proyecto</h3>
+          <p data-i18n="srv6_desc">Te asesoro en tu idea: qué mapa elegir, qué sistemas necesitas y cómo monetizar tu servidor de discoteca.</p>
+          <ul class="service-features">
+            <li data-i18n="srv6_f1">Sesión por Discord</li>
+            <li data-i18n="srv6_f2">Plan de desarrollo</li>
+            <li data-i18n="srv6_f3">Recomendaciones de monetización</li>
+            <li data-i18n="srv6_f4">Estimación de costos</li>
+          </ul>
+          <div class="service-footer">
+            <a href="#contacto" class="btn btn-outline btn-sm i18n-srv-quote">Solicitar cotización</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="services-process">
+        <h3 data-i18n="srv_process_h">¿Cómo trabajo?</h3>
+        <div class="process-steps">
+          <div class="process-step">
+            <span class="step-num">1</span>
+            <h4 data-i18n="proc1_h">Cuéntame tu idea</h4>
+            <p data-i18n="proc1_p">Me escribes por Discord o formulario con lo que necesitas.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">2</span>
+            <h4 data-i18n="proc2_h">Cotización</h4>
+            <p data-i18n="proc2_p">Te envío precio, tiempo de entrega y detalles del proyecto.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">3</span>
+            <h4 data-i18n="proc3_h">Desarrollo</h4>
+            <p data-i18n="proc3_p">Trabajo en tu servidor con avances y revisiones incluidas.</p>
+          </div>
+          <div class="process-step">
+            <span class="step-num">4</span>
+            <h4 data-i18n="proc4_h">Entrega</h4>
+            <p data-i18n="proc4_p">Recibes todo listo con soporte para dudas e instalación.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section class="section benefits" id="beneficios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="ben_tag">¿Por qué elegirnos?</span>
+        <h2 data-i18n="ben_h2">¿Por qué Decadencia Studio?</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-icon"><span class="material-symbols-rounded">map</span></div>
+          <h3 data-i18n="ben1_h">Mapas de calidad</h3>
+          <p data-i18n="ben1_p">Modelos de discotecas y locales diseñados con detalle, listos para integrar en tu servidor.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><span class="material-symbols-rounded">nightlife</span></div>
+          <h3 data-i18n="ben2_h">Especialista en discotecas</h3>
+          <p data-i18n="ben2_p">Experiencia real creando servidores nocturnos con ambiente, luces y mecánicas únicas.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><span class="material-symbols-rounded">support_agent</span></div>
+          <h3 data-i18n="ben3_h">Soporte incluido</h3>
+          <p data-i18n="ben3_p">Te ayudamos con la instalación y dudas por Discord durante 30 días.</p>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-icon"><span class="material-symbols-rounded">autorenew</span></div>
+          <h3 data-i18n="ben4_h">Actualizaciones</h3>
+          <p data-i18n="ben4_p">Recibe mejoras y correcciones sin costo adicional en tu sistema.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section contact" id="contacto">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info">
+          <span class="section-tag" data-i18n="con_tag">Contacto</span>
+          <h2 data-i18n="con_h2">¿Listo para empezar?</h2>
+          <p data-i18n="con_p">Escríbenos por Discord, redes sociales o completa el formulario. Respondemos en menos de 24 horas.</p>
+          <div class="contact-links">
+            <a href="https://discord.gg/BsbK8gCrT9" class="contact-link social-link discord" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.3 12.3 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              <span data-i18n="con_discord">Discord — Decadencia Studio</span>
+            </a>
+            <a href="https://www.instagram.com/jhonadrian39/" class="contact-link social-link instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+              <span data-i18n="con_instagram">Instagram — @jhonadrian39</span>
+            </a>
+            <a href="https://www.tiktok.com/@adrian_jp5" class="contact-link social-link tiktok" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              <span data-i18n="con_tiktok">TikTok — @adrian_jp5</span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name" data-i18n="form_name">Nombre</label>
+            <input type="text" id="name" name="name" required data-i18n-placeholder="form_name_ph" placeholder="Tu nombre">
+          </div>
+          <div class="form-group">
+            <label for="email" data-i18n="form_email">Correo</label>
+            <input type="email" id="email" name="email" required data-i18n-placeholder="form_email_ph" placeholder="tu@email.com">
+          </div>
+          <div class="form-group">
+            <label for="message" data-i18n="form_message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" required data-i18n-placeholder="form_msg_ph" placeholder="Cuéntame tu idea: modelo, sistema o servicio de desarrollo..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-full" data-i18n="form_submit">Enviar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon material-symbols-rounded">diamond</span>
+          Decadencia Studio
+        </a>
+        <p data-i18n="footer_desc">Mapas, sistemas y desarrollo para servidores de discoteca en Roblox.</p>
+        <div class="footer-social">
+          <a href="https://discord.gg/BsbK8gCrT9" class="social-link discord" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.3 12.3 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/jhonadrian39/" class="social-link instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@adrian_jp5" class="social-link tiktok" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+          </a>
+          <a href="https://www.roblox.com/es/games/107288715731984/DECADENCIA-STUDIO" class="roblox-link footer-roblox-link" id="footerRobloxLink" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="nav_roblox">Ver servidor</span>
+            <img src="FOTOS/roblox-icon.png" alt="" class="roblox-icon" width="18" height="18">
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer_nav">Navegación</h4>
+        <a href="#inicio" data-i18n="nav_home">Inicio</a>
+        <a href="#sistemas" data-i18n="nav_systems">Sistemas</a>
+        <a href="#fullkit" data-i18n="nav_fullkit">Full Kit</a>
+        <a href="#modelos" data-i18n="nav_models">Modelos</a>
+        <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#contacto" data-i18n="nav_contact">Contacto</a>
+      </div>
+      <div class="footer-links">
+        <h4 data-i18n="footer_social">Redes</h4>
+        <a href="https://discord.gg/BsbK8gCrT9" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a href="https://www.instagram.com/jhonadrian39/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@adrian_jp5" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+    <div class="footer-bottom container">
+      <p data-i18n="footer_copy">© 2026 Decadencia Studio. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Panel de descargas (sobre sistemas) -->
+  <div class="download-panel-overlay hidden" id="downloadPanel" role="dialog" aria-modal="true" aria-labelledby="downloadPanelTitle">
+    <div class="download-panel">
+      <button type="button" class="download-panel-close" id="downloadPanelClose" data-i18n-aria="modal_close" aria-label="Cerrar">
+        <span class="material-symbols-rounded">close</span>
+      </button>
+      <div class="download-panel-header">
+        <span class="section-tag" data-i18n="dl_tag">Archivos .rbxm</span>
+        <h2 id="downloadPanelTitle" data-i18n="dl_h2">Descargas</h2>
+        <p data-i18n="dl_p">Ingresa el código que te dio el admin para ver y descargar tus archivos.</p>
+      </div>
+
+      <div class="download-gate" id="downloadGate">
+        <div class="download-gate-card">
+          <span class="material-symbols-rounded download-gate-icon" id="downloadGateIcon">vpn_key</span>
+          <h3 id="downloadGateTitle" data-i18n="dl_gate_h">Código de acceso</h3>
+          <p id="downloadGateText" data-i18n="dl_gate_p">Pega el código que te compartió Decadencia Studio.</p>
+
+          <!-- Cliente: código de acceso -->
+          <form class="download-gate-form" id="downloadAccessForm">
+            <label for="downloadAccessCode" data-i18n="dl_code_label">Código</label>
+            <input type="text" id="downloadAccessCode" name="accessCode" required autocomplete="one-time-code" spellcheck="false" data-i18n-placeholder="dl_code_ph" placeholder="XXXX-XXXX">
+            <p class="download-gate-error hidden" id="downloadGateError"></p>
+            <button type="submit" class="btn btn-primary" data-i18n="dl_enter_code">Entrar</button>
+          </form>
+
+          <!-- Admin: correo + OTP -->
+          <form class="download-gate-form hidden" id="adminEmailForm">
+            <label for="adminLoginEmail" data-i18n="dl_admin_email_label">Correo admin</label>
+            <input type="email" id="adminLoginEmail" name="adminEmail" required autocomplete="email" data-i18n-placeholder="dl_admin_email_ph" placeholder="tu@email.com">
+            <p class="download-gate-error hidden" id="adminLoginError"></p>
+            <button type="submit" class="btn btn-primary" id="adminSendOtpBtn" data-i18n="dl_send_code">Enviar código</button>
+          </form>
+
+          <form class="download-gate-form hidden" id="adminOtpForm">
+            <label for="adminLoginOtp" data-i18n="dl_otp_label">Código de verificación</label>
+            <input type="text" id="adminLoginOtp" name="adminOtp" required inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-i18n-placeholder="dl_otp_ph" placeholder="000000">
+            <p class="download-gate-error hidden" id="adminOtpError"></p>
+            <button type="submit" class="btn btn-primary" data-i18n="dl_verify_code">Verificar código</button>
+            <button type="button" class="btn btn-outline" id="adminBackEmailBtn" data-i18n="dl_back_email">Usar otro correo</button>
+          </form>
+
+          <button type="button" class="download-admin-switch" id="downloadAdminSwitch" data-i18n="dl_admin_switch">Soy administrador</button>
+          <button type="button" class="download-admin-switch hidden" id="downloadClientSwitch" data-i18n="dl_client_switch">Volver (soy cliente)</button>
+        </div>
+      </div>
+
+      <div class="downloads-unlocked hidden" id="downloadsUnlocked">
+        <div class="downloads-unlocked-bar">
+          <div>
+            <p id="downloadWelcome" data-i18n="dl_unlocked_p">Acceso concedido. Ya puedes descargar tus archivos.</p>
+            <p class="download-client-meta" id="downloadClientMeta"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="downloadLogoutBtn" data-i18n="dl_logout">Cerrar sesión</button>
+        </div>
+
+        <div class="download-admin hidden" id="downloadAdminPanel">
+          <div class="download-admin-card">
+            <h3 data-i18n="dl_admin_h">Panel Admin</h3>
+            <p data-i18n="dl_admin_p">Elige los archivos, genera un código y pásaselo al cliente. Si lo quitas, pierde el acceso.</p>
+
+            <form class="download-admin-form" id="downloadAdminForm">
+              <label for="adminClientName" data-i18n="dl_admin_name">Nombre del cliente (opcional)</label>
+              <input type="text" id="adminClientName" autocomplete="off" placeholder="Ej: Adrian">
+
+              <fieldset class="download-admin-files">
+                <legend data-i18n="dl_admin_files">Archivos permitidos</legend>
+                <label class="download-admin-check">
+                  <input type="checkbox" id="adminFilesAll" value="all">
+                  <span data-i18n="dl_admin_all">Todos los archivos</span>
+                </label>
+                <div class="download-admin-file-list" id="adminFilesList"></div>
+              </fieldset>
+
+              <p class="download-gate-error hidden" id="adminFormError"></p>
+              <p class="download-gate-info hidden" id="adminFormOk"></p>
+
+              <div class="download-admin-link-box hidden" id="adminCodeBox">
+                <label data-i18n="dl_admin_code_label">Código generado (pásaselo al cliente)</label>
+                <div class="download-admin-link-row">
+                  <input type="text" id="adminGeneratedCode" readonly>
+                  <button type="button" class="btn btn-outline btn-sm" id="adminCopyCodeBtn" data-i18n="dl_admin_copy">Copiar</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="adminGenerateBtn" data-i18n="dl_admin_generate">Generar código</button>
+            </form>
+
+            <div class="download-admin-list-wrap">
+              <h4 data-i18n="dl_admin_list_h">Códigos activos</h4>
+              <ul class="download-admin-list" id="adminCodesList"></ul>
+              <p class="download-admin-list-empty hidden" id="adminCodesEmpty" data-i18n="dl_admin_list_empty">Aún no hay códigos generados.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="downloads-grid" id="downloadsGrid"></div>
+        <p class="downloads-empty hidden" id="downloadsEmpty" data-i18n="dl_empty">No hay archivos asignados a este código.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de compra -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" type="button" data-i18n-aria="modal_close" aria-label="Cerrar">×</button>
+      <div class="modal-icon">✓</div>
+      <h3 id="modalTitle">¡Gracias por tu interés!</h3>
+      <p id="modalText">Para completar la compra, escríbenos en nuestro Discord con el nombre del producto.</p>
+      <a href="https://discord.gg/BsbK8gCrT9" class="btn btn-primary btn-lg" id="modalContact" target="_blank" rel="noopener noreferrer" data-i18n="modal_discord">Ir a Discord</a>
+    </div>
+  </div>
+
+  <!-- Visor de imágenes -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen">
+    <button class="lightbox-close" id="lightboxClose" type="button" data-i18n-aria="lightbox_close" aria-label="Cerrar imagen">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <div class="lightbox-inner">
+      <img id="lightboxImage" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+      <p class="lightbox-hint" data-i18n="lightbox_hint">Clic fuera o ESC para cerrar</p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="catalog.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
